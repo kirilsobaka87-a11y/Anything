@@ -82,14 +82,27 @@ class Player1(Sprite):
 class Enemy(Sprite):
     def __init__(self, image_path, start_pos, end_pos, speed, size):
         super().__init__(image_path, *start_pos, speed, size)
-
+        #super().__init__(image_path, start_pos[0],start_pos[1], speed, size)
         self.start_pos = start_pos
         self.end_pos = end_pos
         self.target = end_pos
 
     def update(self):
-        pass
+        if self.rect.x < self.target[0]:
+            self.rect.x += self.speed
+        elif self.rect.x > self.target[0]:
+            self.rect.x -= self.speed
 
+        if self.rect.y < self.target[1]:
+            self.rect.y += self.speed
+        elif self.rect.y > self.target[1]:
+            self.rect.y -= self.speed
+
+        if self.rect.topleft == self.target:
+            if self.target == self.start_pos:
+                self.target = self.end_pos
+            else:
+                self.target = self.start_pos
 window = pygame.display.set_mode((width, height))
 pygame.display.set_caption('Лабиринт')
 clock = pygame.time.Clock()
@@ -99,7 +112,7 @@ player1 = Player1('playerSprite.png', 0, 0, 1,(70,70))
 maze = Labirint('Wall.webp',0,0,0,(80,80))
 chest = Sprite('winsprite.png',1290,640,0,(80,80))
 #enemy = Enemy('Enemy.png',(0, 0),(100,100),2,(70,70))
-
+enemy = Enemy('Enemy.png',(0, 0),(100,100),2,(70,70))
 
 
 game = True
@@ -110,15 +123,15 @@ while game:
         if event.type == pygame.QUIT:
             game = False
 
-
+    enemy.update()
     player1.update()
     player1.check_collide()
-
 
     window.blit(background, (0, 0))
     player1.draw(window)
     maze.draw(window)
     chest.draw(window)
+    enemy.draw(window)
 
 
     pygame.display.update()
