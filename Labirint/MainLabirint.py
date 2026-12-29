@@ -6,9 +6,14 @@ width, height = 1366, 768
 class Sprite(pygame.sprite.Sprite):
     def __init__(self, image_path, x, y, speed, size):
         super().__init__()
-        image = pygame.image.load(image_path)
+
+        if isinstance(image_path, str):
+            image = pygame.image.load(image_path)
+        else:
+            image = image_path
+
         self.image = pygame.transform.scale(image, size)
-        self.rect: pygame.Rect = self.image.get_rect(topleft=(x, y))
+        self.rect = self.image.get_rect(topleft=(x, y))
         self.speed = speed
 
     def draw(self, surface):
@@ -93,7 +98,7 @@ background = pygame.transform.scale(pygame.image.load('fon.png'), (1366, 768))
 player1 = Player1('playerSprite.png', 0, 0, 1,(70,70))
 maze = Labirint('Wall.webp',0,0,0,(80,80))
 chest = Sprite('winsprite.png',1290,640,0,(80,80))
-
+#enemy = Enemy('Enemy.png',(0, 0),(100,100),2,(70,70))
 
 
 
