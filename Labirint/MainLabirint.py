@@ -111,7 +111,6 @@ background = pygame.transform.scale(pygame.image.load('fon.png'), (1366, 768))
 player1 = Player1('playerSprite.png', 0, 0, 1,(70,70))
 maze = Labirint('Wall.webp',0,0,0,(80,80))
 chest = Sprite('winsprite.png',1290,640,0,(80,80))
-#enemy = Enemy('Enemy.png',(0, 0),(100,100),2,(70,70))
 enemy = Enemy('Enemy.png',(0, 0),(100,100),2,(70,70))
 
 
